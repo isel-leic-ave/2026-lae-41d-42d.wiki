@@ -1,9 +1,11 @@
 **Lessons:**
 * _18-02-2025_ - [Lesson 01 - Chapter 1 - Introduction and Modern VMs; Class Loader](#lesson-01)
+* _20-02-2025_ - [Lesson 02 - Lab Guide: JVM Ecosystem and Interoperability](https://github.com/isel-leic-ave/2026-lae-41d-42d/blob/main/lesson02/lesson02-lab-guide.md)
+* _20-02-2025_ - [Lesson 03 - Class Loader](#lesson-03)
 
 ***
 
-## <a name="lesson-01">Lesson 01 - Introduction and Modern VMs; Class Loader</a>
+## <a name="lesson-01">Lesson 01 - Introduction and Modern VMs</a>
 
 * Bibliography and Lecturing methodology: github and slack.
 * Tools: `javac`, `javap`, `kotlinc`, JDK 21 and `gradle`.
@@ -25,7 +27,9 @@
 * JVM translates **bytecode** to machine code (e.g. IA-32, AMD64, etc depending of the CPU) 
 * In Javascript ecosystem modules are deployed in source code i.e. Javascript.
 * Distinguish between Programming Language `<versus>` VM
-***
+
+## <a name="lesson-03">Lesson 03 - Class Loader</a>
+
 * `.class` = Unit of SW distribution in JVM 
 * One file `.class` for each _class_ definition
 * Class Loader
