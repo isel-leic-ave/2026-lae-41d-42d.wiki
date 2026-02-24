@@ -1,7 +1,7 @@
 **Lessons:**
 * _18-02-2025_ - [Lesson 01 - Chapter 1 - Introduction and Modern VMs; Class Loader](#lesson-01)
 * _20-02-2025_ - [Lesson 02 - Lab Guide: JVM Ecosystem and Interoperability](https://github.com/isel-leic-ave/2026-lae-41d-42d/blob/main/lesson02/lesson02-lab-guide.md)
-* _20-02-2025_ - [Lesson 03 - Class Loader](#lesson-03)
+* _20-02-2025_ - [Lesson 03 - Class Loader and Just-in-time Compiler](#lesson-03)
 
 ***
 
@@ -28,10 +28,11 @@
 * In Javascript ecosystem modules are deployed in source code i.e. Javascript.
 * Distinguish between Programming Language `<versus>` VM
 
-## <a name="lesson-03">Lesson 03 - Class Loader</a>
+## <a name="lesson-03">Lesson 03 - Class Loader and Just-in-time Compiler</a>
 
 * `.class` = Unit of SW distribution in JVM 
 * One file `.class` for each _class_ definition
 * Class Loader
 * Delayed Loading
+* Dynamic Linking
 * Just-in-time Compiler
