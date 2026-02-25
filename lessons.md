@@ -2,6 +2,7 @@
 * _18-02-2025_ - [Lesson 01 - Chapter 1 - Introduction and Modern VMs; Class Loader](#lesson-01)
 * _20-02-2025_ - [Lesson 02 - Lab Guide: JVM Ecosystem and Interoperability](https://github.com/isel-leic-ave/2026-lae-41d-42d/blob/main/lesson02/lesson02-lab-guide.md)
 * _23-02-2025_ - [Lesson 03 - Class Loader and Just-in-time Compiler](#lesson-03)
+* _25-02-2025_ - [Lesson 04 - Chapter 2.1 - Java Type System](#lesson-04)
 
 ***
 
@@ -42,3 +43,18 @@
   * Static linking: all code is linked at compile time.
   * Dynamic linking: code is linked at runtime, when needed.
 * Example of `NoSuchMethodError` when a method is called that does not exist in the loaded class.
+
+
+## <a name="lesson-04">Lesson 04 - Chapter 2.1 - Java Type System</a>
+
+* _Type System_ - Set of **rules** and principles that specify how types are **defined** and **behave**.
+* Two kinds of types: **Primitive** and **Reference** types.
+* Classes have **Members**
+* JVM type system **Members** may be: _Fields_ or _Methods_.
+* Kotlin type system **Members** may be: _Properties_ or _Functions_.
+* There are **NO properties** in Java Type System.
+* Using `javap -p Rectangle.class` to inspect **metadata**
+* The **fully qualified name** of a class includes its _package name_.
+* **Constructor** is a method with the name `<init>` returning void.
+* Translation of Kotlin properties to the JVM Type System.
+  
