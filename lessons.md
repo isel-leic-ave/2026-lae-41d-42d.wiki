@@ -38,6 +38,7 @@
 * Delayed Loading: classes are loaded when needed, not all at once.
 * Interaction flow between Class Loader and Just-in-time Compiler:
   1. Class Loader loads a class when it is first referenced.
+  2. [Bytecode Verification](https://www.oracle.com/java/technologies/security-in-java.html)
   2. Just-in-time Compiler compiles the bytecode of the loaded class to machine code when it is executed for the first time.
 * Dynamic Linking:
   * Static linking: all code is linked at compile time.
