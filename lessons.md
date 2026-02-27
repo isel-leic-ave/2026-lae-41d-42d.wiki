@@ -3,6 +3,7 @@
 * _20-02-2025_ - [Lesson 02 - Lab Guide: JVM Ecosystem and Interoperability](https://github.com/isel-leic-ave/2026-lae-41d-42d/blob/main/lesson02/lesson02-lab-guide.md)
 * _23-02-2025_ - [Lesson 03 - Class Loader and Just-in-time Compiler](#lesson-03)
 * _25-02-2025_ - [Lesson 04 - Chapter 2.1 - Java Type System](#lesson-04)
+* _27-02-2025_ - [Lesson 05 - Lab Guide: Lab Guide: Java Type System](https://github.com/isel-leic-ave/2026-lae-41d-42d/blob/main/lesson05-lab/lesson05-lab-guide.md)
 
 ***
 
