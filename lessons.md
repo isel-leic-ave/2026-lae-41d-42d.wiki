@@ -57,5 +57,8 @@
 * Using `javap -p Rectangle.class` to inspect **metadata**
 * The **fully qualified name** of a class includes its _package name_.
 * **Constructor** is a method with the name `<init>` returning void.
-* Translation of Kotlin properties to the JVM Type System.
+* Translation of Kotlin properties to the JVM Type System:
+  * For private properties there is no getter method
+  * For mutable properties there is a getter and a setter method
+  * Not all properties may have a **backing** field, e.g. `area`
   
