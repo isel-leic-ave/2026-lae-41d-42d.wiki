@@ -1,9 +1,11 @@
 **Lessons:**
-* _18-02-2025_ - [Lesson 01 - Chapter 1 - Introduction and Modern VMs; Class Loader](#lesson-01)
-* _20-02-2025_ - [Lesson 02 - Lab Guide: JVM Ecosystem and Interoperability](https://github.com/isel-leic-ave/2026-lae-41d-42d/blob/main/lesson02/lesson02-lab-guide.md)
-* _23-02-2025_ - [Lesson 03 - Class Loader and Just-in-time Compiler](#lesson-03)
-* _25-02-2025_ - [Lesson 04 - Chapter 2.1, 2.4 - Java Type System](#lesson-04)
-* _27-02-2025_ - [Lesson 05 - Lab Guide: Lab Guide: Java Type System](https://github.com/isel-leic-ave/2026-lae-41d-42d/blob/main/lesson05-lab/lesson05-lab-guide.md)
+* _18-02-2026_ - [Lesson 01 - Chapter 1 - Introduction and Modern VMs; Class Loader](#lesson-01)
+* _20-02-2026_ - [Lesson 02 - Lab Guide: JVM Ecosystem and Interoperability](https://github.com/isel-leic-ave/2026-lae-41d-42d/blob/main/lesson02/lesson02-lab-guide.md)
+* _23-02-2026_ - [Lesson 03 - Class Loader and Just-in-time Compiler](#lesson-03)
+* _25-02-2026_ - [Lesson 04 - Chapter 2.1, 2.4 - Java Type System](#lesson-04)
+* _27-02-2026_ - [Lesson 05 - Lab Guide: Lab Guide: Java Type System](https://github.com/isel-leic-ave/2026-lae-41d-42d/blob/main/lesson05-lab/lesson05-lab-guide.md)
+* _02-03-2026_ - [Lesson 06 - Boxing and Unboxing (Chap 2.1.4); Base Types (Chap 2.2)](#lesson-06)
+* _05-03-2026_ - [Lesson 07 - Chapter 2.1, 2.2, 2.3, 2.4 - Java Type System](#lesson-07)
 
 ***
 
@@ -81,19 +83,24 @@
 * [_Autoboxing_](https://docs.oracle.com/javase/tutorial/java/data/autoboxing.html) is the automatic conversion that the Java compiler makes between the primitive types and their corresponding object wrapper classes.
 * _Unboxing_ - converting an object of a wrapper type (e.g. `Integer`) to its corresponding primitive (`int`) value is called .
 * Primitive `<->` Reference: _boxing_ or _unboxing_:
-  * There is no specific JVM bytecode for these conversions.
+  * There is **NO** specific JVM bytecode for these conversions.
   * Supported in JVM through auxiliary functions (i.e. `valueOf()` and `<type>Value()`)
     of _Wrapper_ classes.
 * Primitive Type `->` Reference: _boxing_ through `valueOf` of the wrapper.
 * Reference Type `->` Primitive: _unboxing_ through `<type>Value()` of the wrapper.
 ***
+* **Type Erasure**
+  * Replace type parameters in generic types with their bounds or `Object`.
+  * Insert type casts (`checkcast`) if necessary to preserve type safety.
+* **Downcasting** - process of determining if an object is of a particular subtype.
+
+
+## <a name="lesson-07">Lesson 07 - Chapter 2.1, 2.2, 2.3, 2.4 - Java Type System</a>
+
 * Base Types
 * Abstract classes versus Interfaces
 * Naming conflicts - name is reused in a derived type.
 * Compile time vs Runtime resolution
-
-## <a name="lesson-07">Lesson 07 - Chapter 2.1, 2.2, 2.3, 2.4 - Java Type System</a>
-
 * Nested Types
 * Anonymous classes
 * Function Types
