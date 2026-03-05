@@ -3,10 +3,10 @@
 * _20-02-2026_ - [Lesson 02 - Lab Guide: JVM Ecosystem and Interoperability](https://github.com/isel-leic-ave/2026-lae-41d-42d/blob/main/lesson02/lesson02-lab-guide.md)
 * _23-02-2026_ - [Lesson 03 - Class Loader and Just-in-time Compiler](#lesson-03)
 * _25-02-2026_ - [Lesson 04 - Chapter 2.1, 2.4 - Java Type System](#lesson-04)
-* _27-02-2026_ - [Lesson 05 - Lab Guide: Lab Guide: Java Type System](https://github.com/isel-leic-ave/2026-lae-41d-42d/blob/main/lesson05-lab/lesson05-lab-guide.md)
+* _27-02-2026_ - [Lesson 05 - Lab Guide: Java Type System](https://github.com/isel-leic-ave/2026-lae-41d-42d/blob/main/lesson05-lab/lesson05-lab-guide.md)
 * _02-03-2026_ - [Lesson 06 - Boxing and Unboxing (Chap 2.1.4); Base Types (Chap 2.2)](#lesson-06)
-* _05-03-2026_ - [Lesson 07 - Chapter 2.1, 2.2, 2.3, 2.4 - Java Type System](#lesson-07)
-
+* _04-03-2026_ - [Lesson 07 - Chapter 2.1, 2.2, 2.3, 2.4 - Java Type System](#lesson-07)
+* _04-03-2026_ - [Lesson 08 - Lab Guide: Kotlin Object Declarations and Function Types](#lesson-08)
 ***
 
 ## <a name="lesson-01">Lesson 01 - Introduction and Modern VMs</a>
@@ -97,6 +97,14 @@
 
 ## <a name="lesson-07">Lesson 07 - Chapter 2.1, 2.2, 2.3, 2.4 - Java Type System</a>
 
+* Member access syntax: `Receiver.Member`.
+* The **Receiver** is the target of the member access and it is a **Type** (for
+  `static` members) or an **Object** (for non-static/instance members).
+* Constants (calculated at compile time) and Immutable Values (immutable yet
+  dynamically initialized).
+* Examples in Java and Kotlin programming language. 
+* `static {}` - [Static Initialization Blocks](https://docs.oracle.com/javase/tutorial/java/javaOO/initial.html)
+***
 * Base Types
 * Abstract classes versus Interfaces
 * Naming conflicts - name is reused in a derived type.
@@ -104,10 +112,9 @@
 * Nested Types
 * Anonymous classes
 * Function Types
-***
-* Member access syntax: `Receiver.Member`.
-* The **Receiver** is the target of the member access and it is a **Type** (for
-  `static` members) or an **Object** (for non-static/instance members).
-* Constants (calculated at compile time) and Immutable Values (immutable yet
-  dynamically initialized).
-* Examples in Java and Kotlin programming language. Figure 2.7. `Account` class in Java.
+
+## <a name="lesson-08">Lesson 08 - Lab Guide: Kotlin Object Declarations and Function Types</a>
+
+* Kotlin to Java type system mapping for object declarations, companion objects, and function types.
+* Practice writing equivalent Java code for Kotlin constructs.
+* [Lab Guide: Kotlin to Java Type System](https://github.com/isel-leic-ave/2026-lae-41d-42d/blob/main/lesson08-lab/lesson08-lab-guide.md)
