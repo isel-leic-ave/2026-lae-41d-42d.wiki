@@ -7,6 +7,8 @@
 * _02-03-2026_ - [Lesson 06 - Boxing and Unboxing (Chap 2.1.4); Base Types (Chap 2.2)](#lesson-06)
 * _04-03-2026_ - [Lesson 07 - Chapter 2.1, 2.2, 2.3, 2.4 - Java Type System](#lesson-07)
 * _04-03-2026_ - [Lesson 08 - Lab Guide: Kotlin Object Declarations and Function Types](#lesson-08)
+* _07-03-2026_ - [Lesson 09 - Reflect Intro](#lesson-09)
+
 ***
 
 ## <a name="lesson-01">Lesson 01 - Introduction and Modern VMs</a>
@@ -118,3 +120,24 @@
 * Kotlin to Java type system mapping for object declarations, companion objects, and function types.
 * Practice writing equivalent Java code for Kotlin constructs.
 * [Lab Guide: Kotlin to Java Type System](https://github.com/isel-leic-ave/2026-lae-41d-42d/blob/main/lesson08-lab/lesson08-lab-guide.md)
+
+## <a name="lesson-09">Lesson 09 - Reflect Intro</a>
+
+* **Reflection**  _object oriented_ API for _metadata_
+* **Reflection** `--->` _metadata_ `--->` **Type System**
+***
+* Demo in JavaScript: `checkMembers(obj)` and `checkAndCallMethods(obj)`
+***
+* **Type System**: _types have members_
+* **Kotlin Reflection API**: `KClass` `----->*` `KCallable`
+  * An instance of `KClass` may represent a **type** in Kotlin.
+  * An instance of `KCallable` may represent a **member** in Kotlin.
+* `KCallable` base type of `KFunction` and `KProperty`
+* `KProperty` and `KMutableProperty`
+* `KCallable` `----->*` `KParameter`
+* `KFunction` properties: `name`, `type`, `parameters` and `instanceParameter`.
+* `KParameter` property `kind`: `INSTANCE` versus `EXTENSION_RECEIVER`
+* `KParameter` property `isOptional`
+* `KFunction`::`call()`
+
+<a href="http://yuml.me/isel/preview/kotlin-reflect"><img src="https://yuml.me/isel/kotlin-reflect.svg"></a>
