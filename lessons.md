@@ -7,7 +7,7 @@
 * _02-03-2026_ - [Lesson 06 - Boxing and Unboxing (Chap 2.1.4); Base Types (Chap 2.2)](#lesson-06)
 * _04-03-2026_ - [Lesson 07 - Chapter 2.1, 2.2, 2.3, 2.4 - Java Type System](#lesson-07)
 * _04-03-2026_ - [Lesson 08 - Lab Guide: Kotlin Object Declarations and Function Types](#lesson-08)
-* _07-03-2026_ - [Lesson 09 - Reflect Intro](#lesson-09)
+* _07-03-2026_ - [Lesson 09 - Reflect Intro; Kotlin Reflect API](#lesson-09)
 
 ***
 
@@ -121,7 +121,7 @@
 * Practice writing equivalent Java code for Kotlin constructs.
 * [Lab Guide: Kotlin to Java Type System](https://github.com/isel-leic-ave/2026-lae-41d-42d/blob/main/lesson08-lab/lesson08-lab-guide.md)
 
-## <a name="lesson-09">Lesson 09 - Reflect Intro</a>
+## <a name="lesson-09">Lesson 09 - Reflect Intro; Kotlin Reflect API</a>
 
 * **Reflection**  _object oriented_ API for _metadata_
 * **Reflection** `--->` _metadata_ `--->` **Type System**
@@ -141,3 +141,40 @@
 * `KFunction`::`call()`
 
 <a href="http://yuml.me/isel/preview/kotlin-reflect"><img src="https://yuml.me/isel/kotlin-reflect.svg"></a>
+
+## <a name="lesson-10">Lesson 10 - Java Reflect API</a>
+
+![Java Reflect-API](https://github.com/user-attachments/assets/f5084e6b-008e-4fbc-98cb-7db7302c42f1)
+
+## <a name="lesson-12">Lesson 12 - Demo Utility e.g. Object Mapper</a>
+
+* `NaiveMapper`, takes inspiration from libraries like `AutoMapper` or `MapStruct`:
+  * Simplify the process of mapping data between objects of different types by
+    copying values from properties of one object to corresponding properties of
+    another object.
+  * Offers an extension function like `Any.mapTo(dest: KClass<*>): Any `
+* 1st version - through mutable properties (i.e. `KMutableProperty`):
+  * The destination type must have a parameterless constructor
+  * The source and destination properties share the *same name and type*
+  * The destination properties are *mutable*
+
+## <a name="lesson-13">Lesson 13 - Annotations</a>
+
+@ Examples of APIs with Annotations: JUnit (e.g. `@Test`), Jetpack Compose (e.g. `@Composable`), Spring (e.g. `@Bean`).
+* **Annotations** in the JVM are a **form of metadata** that can be added to Java classes, methods, fields, and other program elements.
+* **Annotations** are **strongly typed**
+* Each annotation inherits from `java.lang.annotation.Annotation`
+* E.g. JUnit annotation `@Test` corresponds to the following type:
+```java
+public interface org.junit.Test extends java.lang.annotation.Annotation{...}
+```
+* Kotlin Reflect API on annotations:
+  * `annotations: List<Annotation>`
+  * `findAnnotation<T>(): T`
+  * `hasAnnotation<T>(): Bool`
+* When a Kotlin member generates multiple Java members, there are multiple potential locations.
+* Use **site target** to explicitly specify the destination location within the metadata:
+  * e.g. `@property:MapProp("from") val country: String`
+* Specify the allowed elements with the `@Target` annotation.
+* 2nd version of `NaiveMapper`:
+  * Enhance `NaiveMapper` to map properties to parameters with different name through the annotation `@Match`
