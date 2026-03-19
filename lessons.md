@@ -7,7 +7,12 @@
 * _02-03-2026_ - [Lesson 06 - Boxing and Unboxing (Chap 2.1.4); Base Types (Chap 2.2)](#lesson-06)
 * _04-03-2026_ - [Lesson 07 - Chapter 2.1, 2.2, 2.3, 2.4 - Java Type System](#lesson-07)
 * _04-03-2026_ - [Lesson 08 - Lab Guide: Kotlin Object Declarations and Function Types](#lesson-08)
-* _07-03-2026_ - [Lesson 09 - Reflect Intro; Kotlin Reflect API](#lesson-09)
+* _09-03-2026_ - [Lesson 09 - Reflect Intro; Kotlin Reflect API](#lesson-09)
+* _11-03-2026_ - [Lesson 10 - Java Reflect API](#lesson-10)
+* _11-03-2026_ - [Lesson 11 - Lab Guide: Intro to Reflection](#lesson-11)
+* _16-03-2026_ - [Lesson 12 - Demo Utility e.g. Object Mapper](#lesson-12)
+* _18-03-2026_ - [Lesson 13 - Annotations](#lesson-13)
+* _18-03-2026_ - [Lesson 14 - Lab Guide: Reflection and Annotations](#lesson-14)
 
 ***
 
@@ -146,6 +151,15 @@
 
 ![Java Reflect-API](https://github.com/user-attachments/assets/f5084e6b-008e-4fbc-98cb-7db7302c42f1)
 
+## <a name="lesson-11">Lesson 11 - Lab Guide: Intro to Reflection</a>
+
+* Understand the basics of reflection in Kotlin and Java.
+* Practice using reflection to inspect classes, methods, and properties.
+* Explore the differences in reflection capabilities between Kotlin and Java.
+* [Lab Guide: Intro to Reflection](https://github.com/isel-leic-ave/2026-lae-41d-42d/blob/main/lesson11-lab/lesson11-lab-guide.md)
+
+
+
 ## <a name="lesson-12">Lesson 12 - Demo Utility e.g. Object Mapper</a>
 
 * `NaiveMapper`, takes inspiration from libraries like `AutoMapper` or `MapStruct`:
@@ -178,3 +192,11 @@ public interface org.junit.Test extends java.lang.annotation.Annotation{...}
 * Specify the allowed elements with the `@Target` annotation.
 * 2nd version of `NaiveMapper`:
   * Enhance `NaiveMapper` to map properties to parameters with different name through the annotation `@Match`
+
+## <a name="lesson-14">Lesson 14 - Lab Guide: Reflection and Annotations</a>
+
+* Use annotations to customize JSON serialization behavior.
+* Apply Kotlin Reflection to inspect annotations at runtime.
+* Implement pluggable, type-agnostic custom formatters.
+* [Lab Guide: Reflection and Annotations](https://github.com/isel-leic-ave/2026-lae-41d-42d/blob/main/lesson14-lab/lesson14-lab-guide.md)
+
