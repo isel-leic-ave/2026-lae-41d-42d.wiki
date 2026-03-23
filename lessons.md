@@ -13,6 +13,7 @@
 * _16-03-2026_ - [Lesson 12 - Demo Utility e.g. Object Mapper](#lesson-12)
 * _18-03-2026_ - [Lesson 13 - Annotations](#lesson-13)
 * _18-03-2026_ - [Lesson 14 - Lab Guide: Reflection and Annotations](#lesson-14)
+* _23-03-2026_ - [Lesson 15 - Chapter 3.5 - Reflection of generic types](#lesson-15)
 
 ***
 
@@ -200,3 +201,23 @@ public interface org.junit.Test extends java.lang.annotation.Annotation{...}
 * Implement pluggable, type-agnostic custom formatters.
 * [Lab Guide: Reflection and Annotations](https://github.com/isel-leic-ave/2026-lae-41d-42d/blob/main/lesson14-lab/lesson14-lab-guide.md)
 
+## <a name="lesson-15">Lesson 15 - Chapter 3.5 - Reflection of generic types</a>
+
+* Enhance `NaiveMapper` 3rd version:
+  1. The destination properties **can be immutable** and the destination type
+     **does not require** a  parameterless constructor
+  1. The source and destination properties may have **different types** when
+     they are of domain class types.
+* `KCallable`:
+  * `call(vargars)` - arguments should be passed in the same order as the formal parameters
+  of the function.
+  * `callBy(Map<KParameter, Any?>)` - the positional order of the arguments is determined by
+  the information of each `KParameter`.
+***
+* To directly reference a `KType`, we use the `typeOf` function:
+  * e.g. `func.returnType != typeOf<Unit>()`
+* `KType` holds information about nullability and type arguments.
+* `KType` properties: `isMarkedNullable`, `arguments`, and `classifier`.
+  * `arguments` provide information about the type arguments (i.e. `List<KType>`)
+  * `classifier` provides a reference to the associated class (i.e. `KClassifier`).
+     * `KClassifier` is the base type of `KClass`
