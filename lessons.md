@@ -1,19 +1,21 @@
 **Lessons:**
 * _18-02-2026_ - [Lesson 01 - Chapter 1 - Introduction and Modern VMs; Class Loader](#lesson-01)
-* _20-02-2026_ - [Lesson 02 - Lab Guide: JVM Ecosystem and Interoperability](https://github.com/isel-leic-ave/2026-lae-41d-42d/blob/main/lesson02/lesson02-lab-guide.md)
+* _20-02-2026_ - [Lesson 02 - Lab 1 Guide: JVM Ecosystem and Interoperability](https://github.com/isel-leic-ave/2026-lae-41d-42d/blob/main/lesson02/lesson02-lab-guide.md)
 * _23-02-2026_ - [Lesson 03 - Class Loader and Just-in-time Compiler](#lesson-03)
 * _25-02-2026_ - [Lesson 04 - Chapter 2.1, 2.4 - Java Type System](#lesson-04)
-* _27-02-2026_ - [Lesson 05 - Lab Guide: Java Type System](https://github.com/isel-leic-ave/2026-lae-41d-42d/blob/main/lesson05-lab/lesson05-lab-guide.md)
+* _27-02-2026_ - [Lesson 05 - Lab 2 Guide: Java Type System](https://github.com/isel-leic-ave/2026-lae-41d-42d/blob/main/lesson05-lab/lesson05-lab-guide.md)
 * _02-03-2026_ - [Lesson 06 - Boxing and Unboxing (Chap 2.1.4); Base Types (Chap 2.2)](#lesson-06)
 * _04-03-2026_ - [Lesson 07 - Chapter 2.1, 2.2, 2.3, 2.4 - Java Type System](#lesson-07)
-* _04-03-2026_ - [Lesson 08 - Lab Guide: Kotlin Object Declarations and Function Types](#lesson-08)
+* _04-03-2026_ - [Lesson 08 - Lab 3 Guide: Kotlin Object Declarations and Function Types](#lesson-08)
 * _09-03-2026_ - [Lesson 09 - Reflect Intro; Kotlin Reflect API](#lesson-09)
 * _11-03-2026_ - [Lesson 10 - Java Reflect API](#lesson-10)
-* _11-03-2026_ - [Lesson 11 - Lab Guide: Intro to Reflection](#lesson-11)
+* _11-03-2026_ - [Lesson 11 - Lab 4 Guide: Intro to Reflection](#lesson-11)
 * _16-03-2026_ - [Lesson 12 - Demo Utility e.g. Object Mapper](#lesson-12)
 * _18-03-2026_ - [Lesson 13 - Annotations](#lesson-13)
-* _18-03-2026_ - [Lesson 14 - Lab Guide: Reflection and Annotations](#lesson-14)
+* _18-03-2026_ - [Lesson 14 - Lab 5 Guide: Reflection and Annotations](#lesson-14)
 * _23-03-2026_ - [Lesson 15 - Chapter 3.5 - Reflection of generic types](#lesson-15)
+* _25-03-2026_ - Lesson 16 - Lab 6 - Support for Assignment 1
+* _25-03-2026_ - Lesson 17 - Lab 7 - Support for Assignment 1
 
 ***
 
