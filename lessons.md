@@ -13,9 +13,12 @@
 * _16-03-2026_ - [Lesson 12 - Demo Utility e.g. Object Mapper](#lesson-12)
 * _18-03-2026_ - [Lesson 13 - Annotations](#lesson-13)
 * _18-03-2026_ - [Lesson 14 - Lab 5 Guide: Reflection and Annotations](#lesson-14)
-* _23-03-2026_ - [Lesson 15 - Chapter 3.5 - Reflection of generic types](#lesson-15)
+* _23-03-2026_ - [Lesson 15 - Chapter 3.7 - Reflection of generic types](#lesson-15)
 * _25-03-2026_ - Lesson 16 - Lab 6 - Support for Assignment 1
 * _25-03-2026_ - Lesson 17 - Lab 7 - Support for Assignment 1
+* _13-03-2026_ - [Lesson 18 - Chapter 3.8: Reflection Overhead and the Enhancement of NaiveMapper]
+* _15-03-2026_ - Lesson 19 - Lab 8 - Support for Assignment 2
+* _15-03-2026_ - Lesson 20 - Lab 9 - Support for Assignment 2
 
 ***
 
@@ -203,7 +206,7 @@ public interface org.junit.Test extends java.lang.annotation.Annotation{...}
 * Implement pluggable, type-agnostic custom formatters.
 * [Lab Guide: Reflection and Annotations](https://github.com/isel-leic-ave/2026-lae-41d-42d/blob/main/lesson14-lab/lesson14-lab-guide.md)
 
-## <a name="lesson-15">Lesson 15 - Chapter 3.5 - Reflection of generic types</a>
+## <a name="lesson-15">Lesson 15 - Chapter 3.7 - Reflection of generic types</a>
 
 * Enhance `NaiveMapper` 3rd version:
   1. The destination properties **can be immutable** and the destination type
@@ -223,3 +226,28 @@ public interface org.junit.Test extends java.lang.annotation.Annotation{...}
   * `arguments` provide information about the type arguments (i.e. `List<KType>`)
   * `classifier` provides a reference to the associated class (i.e. `KClassifier`).
      * `KClassifier` is the base type of `KClass`
+
+## <a name="lesson-18">Lesson 18 - Chapter 3.8: Reflection Overhead and the Enhancement of
+NaiveMapper</a>
+
+* Comparing performance between a:
+  1. Reflection-based `dto.mapTo(Person::class)` 
+  1. Baseline ad-hoc `dto.toPerson()`
+* Reflection-based approach experiences a **slowdown of around 400x**:
+```
+Bench Reflect mapTo(Person::class) takes  ~1200 nanos
+Bench baseline toPerson() takes             ~3 nanos
+```
+* New `NaiveMapper` that stores information about matching **KProperty** instances.
+* 1st optimisation: **Look once** for matching properties (1.) and **use many** times copying values (2.):
+  1. `val props: Map<KProperty<*>, KParameter>`
+  2. `ctor.callBy(props.entries.associate { (srcProp, destParam) -> ... })`
+* 2nd optimisation: replace `Map<KProperty<*>, KParameter>` by `List<PropertyInfo>`
+  * `PropInfo` class associating a source property with a destination parameter and a **parser function**.
+  * `data class PropInfo(val srcProp: KProperty<*>, val destParam: KParameter, val mapPropValue: (Any?) -> Any?)
+* Comparing performance:
+```
+Bench Reflect mapTo(Person::class) takes   ~1200 nanos
+Bench Reflect MapperOpt.mapFrom(dto) takes ~400 nanos
+Bench baseline toPerson() takes            ~3 nanos
+```
