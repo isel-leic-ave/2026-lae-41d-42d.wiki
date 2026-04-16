@@ -227,8 +227,7 @@ public interface org.junit.Test extends java.lang.annotation.Annotation{...}
   * `classifier` provides a reference to the associated class (i.e. `KClassifier`).
      * `KClassifier` is the base type of `KClass`
 
-## <a name="lesson-18">Lesson 18 - Chapter 3.8: Reflection Overhead and the Enhancement of
-NaiveMapper</a>
+## <a name="lesson-18">Lesson 18 - Chapter 3.8: Reflection Overhead and the Enhancement of NaiveMapper</a>
 
 * Comparing performance between a:
   1. Reflection-based `dto.mapTo(Person::class)` 
@@ -244,7 +243,7 @@ Bench baseline toPerson() takes             ~3 nanos
   2. `ctor.callBy(props.entries.associate { (srcProp, destParam) -> ... })`
 * 2nd optimisation: replace `Map<KProperty<*>, KParameter>` by `List<PropertyInfo>`
   * `PropInfo` class associating a source property with a destination parameter and a **parser function**.
-  * `data class PropInfo(val srcProp: KProperty<*>, val destParam: KParameter, val mapPropValue: (Any?) -> Any?)
+  * `data class PropInfo(val srcProp: KProperty<*>, val destParam: KParameter, val mapPropValue: (Any?) -> Any?)`
 * Comparing performance:
 ```
 Bench Reflect mapTo(Person::class) takes   ~1200 nanos
