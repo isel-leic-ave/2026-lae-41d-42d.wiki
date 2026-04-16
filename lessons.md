@@ -16,7 +16,7 @@
 * _23-03-2026_ - [Lesson 15 - Chapter 3.7 - Reflection of generic types](#lesson-15)
 * _25-03-2026_ - Lesson 16 - Lab 6 - Support for Assignment 1
 * _25-03-2026_ - Lesson 17 - Lab 7 - Support for Assignment 1
-* _13-03-2026_ - [Lesson 18 - Chapter 3.8: Reflection Overhead and the Enhancement of NaiveMapper]
+* _13-03-2026_ - [Lesson 18 - Chapter 3.8: Reflection Overhead and the Enhancement of NaiveMapper](#lesson-18)
 * _15-03-2026_ - Lesson 19 - Lab 8 - Support for Assignment 2
 * _15-03-2026_ - Lesson 20 - Lab 9 - Support for Assignment 2
 
