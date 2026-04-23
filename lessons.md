@@ -20,7 +20,7 @@
 * _15-04-2026_ - Lesson 19 - Lab 8 - Support for Assignment 2
 * _15-04-2026_ - Lesson 20 - Lab 9 - Support for Assignment 2
 * _20-04-2026_ - [Lesson 21 - bytecode (Chap 5)](#lesson-21)
-* _22-04-2026_ - [Lesson 22 -  Metaprogramming; Class-File API;](#lesson-22)
+* _22-04-2026_ - [Lesson 22 -  Metaprogramming; Class-File API; (Chap 6)](#lesson-22)
 * _22-04-2026_ - Lesson 23 - Lab 10 Guide: bytecode and Class-File API
 * _27-04-2026_ - [Lesson 24 -  NaiveMapper Dynamic](#lesson-24)
 
