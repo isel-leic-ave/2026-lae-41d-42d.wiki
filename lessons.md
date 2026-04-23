@@ -16,9 +16,14 @@
 * _23-03-2026_ - [Lesson 15 - Chapter 3.7 - Reflection of generic types](#lesson-15)
 * _25-03-2026_ - Lesson 16 - Lab 6 - Support for Assignment 1
 * _25-03-2026_ - Lesson 17 - Lab 7 - Support for Assignment 1
-* _13-03-2026_ - [Lesson 18 - Chapter 3.8: Reflection Overhead and the Enhancement of NaiveMapper](#lesson-18)
-* _15-03-2026_ - Lesson 19 - Lab 8 - Support for Assignment 2
-* _15-03-2026_ - Lesson 20 - Lab 9 - Support for Assignment 2
+* _13-04-2026_ - [Lesson 18 - Chapter 3.8: Reflection Overhead and the Enhancement of NaiveMapper](#lesson-18)
+* _15-04-2026_ - Lesson 19 - Lab 8 - Support for Assignment 2
+* _15-04-2026_ - Lesson 20 - Lab 9 - Support for Assignment 2
+* _20-04-2026_ - [Lesson 21 - bytecode (Chap 5)](#lesson-21)
+* _22-04-2026_ - [Lesson 22 -  Metaprogramming; Class-File API;](#lesson-22)
+* _22-04-2026_ - Lesson 23 - Lab 10 Guide: bytecode and Class-File API
+* _27-04-2026_ - [Lesson 24 -  NaiveMapper Dynamic](#lesson-24)
+
 
 ***
 
@@ -250,3 +255,79 @@ Bench Reflect mapTo(Person::class) takes   ~1200 nanos
 Bench Reflect MapperOpt.mapFrom(dto) takes ~400 nanos
 Bench baseline toPerson() takes            ~3 nanos
 ```
+
+## <a name="lesson-21">Lesson 21 - bytecode (Chap 5)</a>
+
+* Evaluations Stack
+* Local variables and Arguments
+* Constant Pool
+* 16-bit index into the constant pool
+* Load and store opcodes
+* Shortcut opcode forms
+* Arithmetic
+***
+**Homework**
+1. Run `java Foo` in the `lesson21-TPC` folder and observe the output.  
+2. Write the Java equivalent of the `bar` function defined in `Foo.class` from `lesson20-TPC`.  
+3. Test your implementation with the arguments `12` and `19` to ensure it produces the same output as in step 1.
+
+## <a name="lesson-22">Lesson 22 -  Metaprogramming; Class-File API;</a>
+
+```mermaid
+---
+config:
+  theme: mc
+  look: classic
+  layout: dagre
+---
+classDiagram
+direction LR
+    class ClassFile {
+        of() ClassFile
+        build(ClassDesc, Consumer~ClassBuilder~) byte[]
+    }
+    class ClassBuilder {
+        withFlags(int)
+        withField(String, ClassDesc, int, Consumer~FieldBuilder~)
+        withMethod(String, MethodTypeDesc, int, Consumer~MethodBuilder~)
+
+    }
+    class MethodBuilder {
+        withCode(Consumer~CodeBuilder~)
+    }
+    ClassFile ..> ClassBuilder
+    ClassBuilder ..> FieldBuilder
+    ClassBuilder ..> MethodBuilder  
+```
+
+## <a name="lesson-24">Lesson 24 -  NaiveMapper Dynamic</a>
+
+* New Dynamic Mapper that suppresses Reflect on:
+  1. Getting properties from source object
+  2. Instantiating the target class
+* Common base interface for `NaiveMapper` and Dynamic Mappers:
+  * `interface Mapper<T> { fun mapFrom(source: Any): T }`
+* **NOTE**:
+  * There is a **single** `NaiveMapper` class using Reflect
+  * There are **different** Mapper classes dynamically generated for each pair `srcKlass to destKlass`
+* Each Dynamic Mapper has a different implementation of `mapFrom`.
+***
+Java Reflect `<interop>` Kotlin Reflect:
+* Annotation `@JvmOverloads` -- Instructs the Kotlin compiler to generate overloads for a function that substitute default parameter values.
+* `javac -parameters` - Generates metadata for reflection on method parameters.
+  * Gradle : `tasks.compileKotlin { kotlinOptions { javaParameters = true } }`
+***
+* **Reference Types** are _instantiated_ in bytecode with:
+  * `new` - _Allocates_ storage on Heap, initializes space and the object's header, and returns the reference to newbie object.
+  * `invokespecial` - Call to class `<init>` method (corresponding to constructor).
+* Instantiating a refence type, e.g. `Student(765134, "Ze Manel")` may produce in bytecode:
+```
+new           #8   // class Student
+dup                // duplicates the value on top of the stack
+...                // One load (push) for each parameter of <init> (constructor)
+invokespecial #14  // Method Student."<init>"
+```
+* `invokestatic` - no `this` required
+* `invokespecial` - static dispatch (i.e. non polymorphic)
+* `invokevirtual` - dynamic dispatch (i.e. polymorphic)
+* `invokeinterface` - dynamic dispatch (i.e. polymorphic) for interface methods
