@@ -23,7 +23,9 @@
 * _22-04-2026_ - [Lesson 22 -  Metaprogramming; Class-File API; (Chap 6)](#lesson-22)
 * _22-04-2026_ - Lesson 23 - Lab 10 Guide: bytecode and Class-File API
 * _27-04-2026_ - [Lesson 24 -  NaiveMapper Dynamic](#lesson-24)
-
+* _29-04-2026_ - Lesson 25 - Lab 11 - Support for Assignment 3
+* _29-04-2026_ - Lesson 26 - Lab 12 - Support for Assignment 3
+* _27-04-2026_ - [Lesson 27 -  NaiveMapper Dynamic for properties of complex types](#lesson-27)
 
 ***
 
@@ -331,3 +333,21 @@ invokespecial #14  // Method Student."<init>"
 * `invokespecial` - static dispatch (i.e. non polymorphic)
 * `invokevirtual` - dynamic dispatch (i.e. polymorphic)
 * `invokeinterface` - dynamic dispatch (i.e. polymorphic) for interface methods
+
+## <a name="lesson-27">Lesson 27 -  NaiveMapper Dynamic for properties of complex types</a>
+
+* Baseline:
+```java
+class ArtistDto2ArtistBaseline implements Mapper<ArtistDto, Artist> {
+  @Override
+  public Artist mapFrom(ArtistDto src) {
+    return new Artist(
+           src.getKind(),
+           src.getName(),
+           loadDynamicMapper(StateDto.class, Country.class).mapFrom(src.getCountry()),
+           loadDynamicMapper(SongDto.class, Track.class).mapFromList(src.getSongs())
+    );
+  }
+}
+
+```
