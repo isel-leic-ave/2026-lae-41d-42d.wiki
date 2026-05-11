@@ -25,7 +25,9 @@
 * _27-04-2026_ - [Lesson 24 -  NaiveMapper Dynamic](#lesson-24)
 * _29-04-2026_ - Lesson 25 - Lab 11 - Support for Assignment 3
 * _29-04-2026_ - Lesson 26 - Lab 12 - Support for Assignment 3
-* _27-04-2026_ - [Lesson 27 -  NaiveMapper Dynamic for properties of complex types](#lesson-27)
+* _04-05-2026_ - [Lesson 27 -  NaiveMapper Dynamic for properties of complex types](#lesson-27)
+* _06-05-2026_ - Lesson 28 - Lab 13 - Support for Assignment 3
+* _06-05-2026_ - Lesson 29 - Lab 14 - Support for Assignment 3
 
 ***
 
