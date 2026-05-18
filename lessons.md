@@ -29,6 +29,8 @@
 * _06-05-2026_ - Lesson 28 - Lab 13 - Support for Assignment 3
 * _06-05-2026_ - Lesson 29 - Lab 14 - Support for Assignment 3
 * _11-05-2026_ - [Lesson 30 - Chapter 4 - Performance testing and Microbenchmarking; Chap 5 - Invoking Methods](#lesson-30)
+* _13-05-2026_ - [Lesson 31 - Sequences](#lesson-31)
+* _13-05-2026_ - [Lesson 32 - Sequences: Eager _versus_ Lazy Processing](#lesson-32)
 
 ***
 
@@ -386,3 +388,54 @@ class ArtistDto2ArtistBaseline implements Mapper<ArtistDto, Artist> {
 | ----- | --------------- | ---------------- |
 | **Without `this`** | `invokestatic`  | — |
 | **With `this`**       | `invokespecial` <br> `invokevirtual` **(private or final)** | `invokeinterface` <br> `invokevirtual` |
+
+## <a name="lesson-31">Lesson 31 - Sequences</a>
+
+* [**Collection Pipeline**](https://martinfowler.com/articles/collection-pipeline/) -
+  "_organize some computation as a sequence of operations which compose by taking
+  a collection as output of one operation and feeding it into the next._"
+* Advantages: 
+  * Composability
+  * Expressivity/Readability
+  * Extensibility
+* Alternative pipelines idioms:
+  * e.g. **method chaining**: 
+    * `students.filter(...).map(...).distinct(...).count()`
+  * e.g. **nested function**:
+    * `(count(remove-duplicates(mapcar #'map-function(remove-if-not ...))))`
+* Collection pipeline: 
+  * `Data Source` `-->` `Intermediate Operation*` `-->` `Terminal Operation`
+  * May have many _intermediate operations_.
+  * After the _terminal operation_ we cannot chain any  intermediate operation.
+* May distinguish by:
+  * **Idiom** of combining functions: _method chain_ versus _nested functions_
+  * API methods **names**: e.g. `filter`, `drop`, `reduce`, etc versus `where`, `skip`, `fold`, etc (in Dart)
+  * **Eager** versus **Lazy**, e.g. JavaScript **Array** methods versus Java `java.util.stream`
+***
+* **Query Example**: `Distinct weather descriptions in rainy days`.
+```kotlin
+weatherData
+  .map { it.weatherDesc }
+  .filter { it.lowercase().contains("rain") }
+  .distinct()
+```
+```kotlin
+weatherData
+  .filter { it.weatherDesc.lowercase().contains("rain") }
+  .map { it.weatherDesc }
+  .distinct()
+```
+* The **order** of _intermediate operations_ in the pipeline `=>` may **impact the total number of iterations**.
+* Custom implementation of an equivalent `eagerMap` and `eagerFilter`.
+
+## <a name="lesson-32">Lesson 32 - Sequences: Eager _versus_ Lazy Processing</a>
+
+* Kotlin 2 distinct APIs for _collections pipeline_: `Iterable` _versus_ `Sequence`
+* `Iterable` and Collections are _eager_ with **horizontal** processing
+* `Sequence` should be _lazy_ with **vertical** processing and **can be** infinite.
+* [Sequence processing example﻿](https://kotlinlang.org/docs/sequences.html#sequence-processing-example)
+* **Marble diagrams**:
+  * **Time/Data is horizontally** from left to right.
+  * **Operations flow vertically**, representing the sequence of operations applied to the data stream
+* Explicit implementation of interface `Iterator` for `lazyMap`:
+  * `lazyMap` equivalent to the **lazy** version of `map`
