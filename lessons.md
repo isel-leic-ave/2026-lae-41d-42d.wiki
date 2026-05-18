@@ -31,6 +31,7 @@
 * _11-05-2026_ - [Lesson 30 - Chapter 4 - Performance testing and Microbenchmarking; Chap 5 - Invoking Methods](#lesson-30)
 * _13-05-2026_ - [Lesson 31 - Sequences](#lesson-31)
 * _13-05-2026_ - [Lesson 32 - Sequences: Eager _versus_ Lazy Processing](#lesson-32)
+* _18-05-2026_ - [Lesson 33 - Generators and `yield` operator](#lesson-33)
 
 ***
 
@@ -439,3 +440,20 @@ weatherData
   * **Operations flow vertically**, representing the sequence of operations applied to the data stream
 * Explicit implementation of interface `Iterator` for `lazyMap`:
   * `lazyMap` equivalent to the **lazy** version of `map`
+
+## <a name="lesson-33">Lesson 33 - Generators and `yield` operator</a>
+
+* [Generator](https://en.wikipedia.org/wiki/Generator_(computer_programming)):
+  * Like a function, but  **instead** of returning a _single value_,  it produces a _sequence of values_.
+  * Uses the `yield` keyword to return the next item in the sequence to the caller.
+  * Computation is **suspended** at `yield` and **resumed** when the caller requests the next item (`next()`).
+* A generator **can remain suspended indefinitely** without being resumed from its caller.
+* [`sequence`](https://kotlinlang.org/docs/sequences.html#from-chunks) - Builds a Sequence lazily _yielding_ values one by one.
+* `suspend fun yield(value: T)` - Yields a value to the `Iterator` being built and **suspends** until the next value is requested.
+***
+Homework -- **Exercises with lazy sequences:**
+  1. Implementing alternative `suspendDistinct` in 4 lines using the yield.
+  1. `fun <T> Sequence<T>.lazyConcat(other: Sequence<T>): Sequence<T>` with explicit implementation of interface `Iterator`
+  1. `fun <T> Sequence<T>.suspendConcat(other: Sequence<T>): Sequence<T>` using `yield`
+  1. `fun <T : Any?> Sequence<T>.collapse(): Sequence<T>` - merges series of adjacent elements
+
