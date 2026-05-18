@@ -28,6 +28,7 @@
 * _04-05-2026_ - [Lesson 27 -  NaiveMapper Dynamic for properties of complex types](#lesson-27)
 * _06-05-2026_ - Lesson 28 - Lab 13 - Support for Assignment 3
 * _06-05-2026_ - Lesson 29 - Lab 14 - Support for Assignment 3
+* _11-05-2026_ - [Lesson 30 - Chapter 4 - Performance testing and Microbenchmarking; Chap 5 - Invoking Methods](#lesson-30)
 
 ***
 
@@ -353,3 +354,34 @@ class ArtistDto2ArtistBaseline implements Mapper<ArtistDto, Artist> {
 }
 
 ```
+
+## <a name="lesson-30">Lesson 30 - Chapter 4 - Performance testing and Microbenchmarking; Chap 5 - Invoking Methods</a>
+
+* Benchmark - assess the relative performance
+* Benchmark **!=** Unit Tests
+* A naif approach - direct measurement, e.g.
+  * `measureTimeMillis {  System.out.log(Rectangle(...)) }.also { dur -> println("Logging rectangle takes $dur ms"); }`
+* Some Problems: 
+  1. IDE (e.g. InteliJ) may induce other overheads.
+  1. Mixing domain instantiation (i.e. `Rectangle`) with operation execution `log()`.
+  1. First execution includes Jitter overhead and misses optimizations.
+  1. IO may be orders of magnitude slower than `log` operation itself
+  1. Milliseconds could not be accurate  enough.
+  1. `System.currentTimeMillis()` includes a System call with implicit overhead.
+  1. Garbage Collector may degrade performance  
+  1. Absolute performance analysis Leads to bias
+* Minimize side effects: 
+  1. Avoid extra tools such as IDE (e.g. InteliJ), gradle, or other => run directly on VM (e.g. `java`)
+  1. Remove domain instantiation from operation measurement 
+  1. Include **warm-up** => Optimisations may improve performance 
+  1. **Avoid IO** => Mocking IO 
+  1. Measure the total execution of several iterations rather than several measurements of single executions.
+  1. _same as 5._
+  1. Run several iterations and discard most divergent results.
+  1. **Baseline** => Use a reference comparison to estimate how much we can improve performance.
+***
+* JVM method invocation instructions classified by _dispatch type_ and use of the implicit `this` reference.
+|       | Static dispatch | Dynamic dispatch |
+| ----- | --------------- | ---------------- |
+| **Without `this`** | `invokestatic`  | — |
+| **With `this`**       | `invokespecial` <br> `invokevirtual` **(private or final)** | `invokeinterface` <br> `invokevirtual` |
