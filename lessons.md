@@ -334,7 +334,7 @@ invokespecial #14  // Method Student."<init>"
 ```
 * `invokestatic` - no `this` required
 * `invokespecial` - static dispatch (i.e. non polymorphic)
-* `invokevirtual` - dynamic dispatch (i.e. polymorphic)
+* `invokevirtual` - dynamic dispatch (i.e. polymorphic) or static dispatch (i.e. non polymorphic)
 * `invokeinterface` - dynamic dispatch (i.e. polymorphic) for interface methods
 
 ## <a name="lesson-27">Lesson 27 -  NaiveMapper Dynamic for properties of complex types</a>
@@ -381,6 +381,7 @@ class ArtistDto2ArtistBaseline implements Mapper<ArtistDto, Artist> {
   1. **Baseline** => Use a reference comparison to estimate how much we can improve performance.
 ***
 * JVM method invocation instructions classified by _dispatch type_ and use of the implicit `this` reference.
+
 |       | Static dispatch | Dynamic dispatch |
 | ----- | --------------- | ---------------- |
 | **Without `this`** | `invokestatic`  | — |
