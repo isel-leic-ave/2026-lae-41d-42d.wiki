@@ -456,6 +456,6 @@ Homework -- **Exercises with lazy sequences:**
   1. For each of the `lazyConcat`, `lazyCollapse` and `lazyZip` methods of Queries implement their **suspending counterpart** and corresponding **unit test**:
      * `fun <T> Sequence<T>.suspendConcat(other: Sequence<T>): Sequence<T>`
      * `fun <T : Any?> Sequence<T>.suspendCollapse(): Sequence<T>` - merges series of adjacent elements
-     * `fun <T, R, V> Sequence<T>.lazyZip(other: Sequence<R>, transform: (a: T, b: R) -> V): Sequence<V>`
+     * `fun <T, R, V> Sequence<T>.suspendZip(other: Sequence<R>, transform: (a: T, b: R) -> V): Sequence<V>`
 
 
