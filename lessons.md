@@ -29,9 +29,14 @@
 * _06-05-2026_ - Lesson 28 - Lab 13 - Support for Assignment 3
 * _06-05-2026_ - Lesson 29 - Lab 14 - Support for Assignment 3
 * _11-05-2026_ - [Lesson 30 - Chapter 4 - Performance testing and Microbenchmarking; Chap 5 - Invoking Methods](#lesson-30)
-* _13-05-2026_ - [Lesson 31 - Sequences](#lesson-31)
-* _13-05-2026_ - [Lesson 32 - Sequences: Eager _versus_ Lazy Processing](#lesson-32)
+* _13-05-2026_ - [Lesson 31 - Lab 15 - Sequences](#lesson-31)
+* _13-05-2026_ - [Lesson 32 - Lab 16 - Sequences: Eager _versus_ Lazy Processing](#lesson-32)
 * _18-05-2026_ - [Lesson 33 - Generators and `yield` operator](#lesson-33)
+* _20-05-2026_ - Lesson 34 - Lab 17 - Homework about Generators; Support for Assignment 3 and 4;
+* _20-05-2026_ - Lesson 35 - Lab 18 - Homework about Generators; Support for Assignment 3 and 4;
+* _25-05-2025_ - [Lesson 36 - Garbage Collector](#lesson-36)
+* _27-05-2025_ - [Lesson 37 - Closeable](#lesson-37)
+* _27-05-2025_ - [Lesson 38 - Cleaner](#lesson-38)
 
 ***
 
@@ -458,4 +463,56 @@ Homework -- **Exercises with lazy sequences:**
      * `fun <T : Any?> Sequence<T>.suspendCollapse(): Sequence<T>` - merges series of adjacent elements
      * `fun <T, R, V> Sequence<T>.suspendZip(other: Sequence<R>, transform: (a: T, b: R) -> V): Sequence<V>`
 
+## <a name="lesson-36">Lesson 36 - Garbage Collector</a>
 
+* Local values in Stack `<versus>` Objects in Heap.
+* Local variables managed on stack \<_versus_\> Objects managed on Heap by _Garbage Collector_
+  * _Stack frame_ on function's execution => cleaned on function completion, including local variables.
+  * Unreachable objects are candidates for _Garbage Collector_
+* [_Garbage Collection_](https://www.oracle.com/webfolder/technetwork/tutorials/obe/java/gc01/index.html#t2) - "_process of looking at **heap memory**, identifying which objects are **in use** and which are not, and deleting the **unused** objects._"
+* Unused object, or _unreferenced_ object.
+* In use object, or a _referenced_ object:
+  * "_some part of your program still maintains a pointer to that object._"
+  * Referenced by a _root_ or belongs to a graph with a _root_ reference.
+  * _root reference_: 
+    * _Local_ variables - stored in the stack of a thread.
+    * _Static_ variables - belong to  the class type stored in _permanent_ generation.
+* GC basic process: 1. _Marking_ and 2. _Deletion_.
+* _Deletion_ approaches:
+  * Normal Deletion => holds a list to free spaces. !! memory allocation slower !!
+  *  Deletion with _Compacting_ => move referenced objects together ++ makes new memory allocation faster !!! longer garbage collection time !!!
+* _Generational Garbage Collection_:
+  * Most objects are short lived => GC is more effective in younger generations.
+  * Enhance the performance
+* [JVM Generations](https://www.oracle.com/webfolder/technetwork/tutorials/obe/java/gc01/index.html#t3):
+  * _Young Generation_ is where all new objects are allocated and aged.
+  * _Old Generation_ is used to store long surviving objects.
+  * _Permanent generation_ contains metadata, classes and methods.
+* "_Stop the World_" events:
+  * _minor garbage collection_ - collects the _young generation_.
+  * _major garbage collection_ - collects the _old generation_.
+* _Young Generation_ process: Eden, Survivor Space 0 and Survivor Space 1.
+
+## <a name="lesson-37">Lesson 37 - Closeable</a>
+
+* [The try-with-resources Statement](https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html)
+* A _resource_ is an object that must be _closed_ after use.
+* [Kotlin `use{}` extension](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/use.html)
+***
+* [Finalization](https://www.oracle.com/technical-resources/articles/javase/finalization.html) - used to reclaim **_native resources_** associated with an object.
+* Lifetime of a _finalizable_ object: 
+  1. created
+  2. unreachable 
+  3. added to _finalization queue_ 
+  4. _finalized_ (_closed_)
+  5. GC deleted
+* Finalization can delay the GC
+* [Avoid Memory-Retention Problems When Subclassing](https://www.oracle.com/technical-resources/articles/javase/finalization.html)
+
+## <a name="lesson-38">Lesson 38 - Cleaner</a>
+
+* [`Cleaner`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ref/Cleaner.html) - manage cleaning actions.
+   * `public Cleanable register(Object obj, Runnable action)` - Registers an object and a cleaning action, i.e. `Runnable`
+   * `Cleanable` has a single method `clean()` that runs the cleaning action and unregisters the cleanable.
+* Explicitly invoke the `clean()` method when the object is closed or no longer needed.
+* If the close() method is not called, the cleaning action is called by the Cleaner.
