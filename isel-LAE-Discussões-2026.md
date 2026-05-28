@@ -28,7 +28,7 @@ Cada grupo deve escolher um dos slots livres, preenchendo a sua turma e a identi
 ***
 * 5 Jun - 14:00
 * 5 Jun - 14:30
-* 5 Jun - 15:00
+* 5 Jun - 15:00 - 41d g09
 * 5 Jun - 15:30 - 41d g01
 * 5 Jun - 16:00 - 41d g03
 * 5 Jun - 16:30 - 42d g14
