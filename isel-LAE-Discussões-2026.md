@@ -1,0 +1,36 @@
+Cada grupo deve escolher um dos slots livres, preenchendo a sua turma e a identificação do grupo, de acordo com o exemplo: `1 Jun - 03:00 - 45d g27`.
+
+
+* 1 Jun - 03:00 - 45d g27
+* 1 Jun - 10:00
+* 1 Jun - 10:30
+* 1 Jun - 11:00
+* 1 Jun - 11:30
+* 1 Jun - 12:00
+* 1 Jun - 12:30
+* 1 Jun - 14:00
+* 1 Jun - 14:30
+* 1 Jun - 15:00
+* 1 Jun - 15:30
+* 1 Jun - 16:00
+* 1 Jun - 16:30
+* 1 Jun - 17:00
+* 1 Jun - 17:30
+***
+* 3 Jun - 14:00
+* 3 Jun - 14:30
+* 3 Jun - 15:00
+* 3 Jun - 15:30
+* 3 Jun - 16:00
+* 3 Jun - 16:30
+* 3 Jun - 17:00
+* 3 Jun - 17:30
+***
+* 5 Jun - 14:00
+* 5 Jun - 14:30
+* 5 Jun - 15:00
+* 5 Jun - 15:30
+* 5 Jun - 16:00
+* 5 Jun - 16:30
+* 5 Jun - 17:00
+* 5 Jun - 17:30
