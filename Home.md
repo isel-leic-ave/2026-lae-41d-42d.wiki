@@ -10,6 +10,8 @@
 * [First of 2023](LAE-2023-2_epoca_regular.pdf)
 * [Second of 2024](LAE-2024_epoca_recurso.pdf)
 * [First of 2024](LAE-2024_epoca_regular.pdf)
+* [Second of 2025](LAE-2025_exame_1_epoca_recurso_A.pdf)
+* [First of 2025](LAE-2025_exame_1_epoca_normal-A.pdf)
 
 
 ## Important DEADLINES
