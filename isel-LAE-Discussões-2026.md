@@ -2,12 +2,6 @@ Cada grupo deve escolher um dos slots livres, preenchendo a sua turma e a identi
 
 
 * 1 Jun - 03:00 - 45d g27
-* 1 Jun - 10:00
-* 1 Jun - 10:30
-* 1 Jun - 11:00
-* 1 Jun - 11:30
-* 1 Jun - 12:00
-* 1 Jun - 12:30
 * 1 Jun - 14:00 - 42d g02
 * 1 Jun - 14:30
 * 1 Jun - 15:00
