@@ -10,15 +10,21 @@ Cada grupo deve escolher um dos slots livres, preenchendo a sua turma e a identi
 * 1 Jun - 16:30 - 42d g06
 * 1 Jun - 17:00 - 42d g11
 * 1 Jun - 17:30 - 42d g03
+
 ***
+
+* 2 Jun - 17:00 - 42d g05 - Pode 3ª Feira - [Slack](https://isel-leic-lae.slack.com/archives/C0AJVL4QWNP)
+* 2 Jun - 18:00 - 41d g11 - [Slack](https://isel-leic-lae.slack.com/archives/C0AJK2TKA7L)
+* 3 Jun - 19:00 - 42d g07 - [Slack](https://isel-leic-lae.slack.com/archives/C0AKW177EF2)
+
+***
+
 * 3 Jun - 14:00 - 42d g09 - Mantém 4ª Feira [Slack](https://isel-leic-lae.slack.com/archives/C0AR3Q22GLF)
 * 3 Jun - 14:30 - 41d g14 - [Slack](https://isel-leic-lae.slack.com/archives/C0ALCFBPD2M)
 * 3 Jun - 15:00 - 41d g02 - [Slack](https://isel-leic-lae.slack.com/archives/C0AJHBLMVHU)
 * 3 Jun - 15:30 - 41d g15 - Mantém 4ª Feira (Carrão)
 * 3 Jun - 16:00 - 42d g10 - Mantém 4ª Feira (Stela)
-* 3 Jun - 16:30 - 42d g07 - [SLack](https://isel-leic-lae.slack.com/archives/C0AKW177EF2)
-* 3 Jun - 17:00 - 42d g05 - Pode 3ª Feira - [Slack](https://isel-leic-lae.slack.com/archives/C0AJVL4QWNP)
-* 3 Jun - 17:30 - 41d g11 - [Slack](https://isel-leic-lae.slack.com/archives/C0AJK2TKA7L)
+
 ***
 * 5 Jun - 14:00 - 42d g04
 * 5 Jun - 14:30 - 41d g12
