@@ -11,8 +11,8 @@ Cada grupo deve escolher um dos slots livres, preenchendo a sua turma e a identi
 * 1 Jun - 17:00 - 42d g11
 * 1 Jun - 17:30 - 42d g03
 ***
-* 3 Jun - 14:00 - 42d g09
-* 3 Jun - 14:30 - 41d g14
+* 3 Jun - 14:00 - 42d g09 - Mantém 4ª Feira [Slack](https://isel-leic-lae.slack.com/archives/C0AR3Q22GLF)
+* 3 Jun - 14:30 - 41d g14 - [Slack](https://isel-leic-lae.slack.com/archives/C0ALCFBPD2M)
 * 3 Jun - 15:00 - 41d g02
 * 3 Jun - 15:30 - 41d g15 - Mantém 4ª Feira
 * 3 Jun - 16:00 - 42d g10 - Mantém 4ª Feira (Stela)
