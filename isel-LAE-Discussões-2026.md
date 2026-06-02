@@ -16,7 +16,7 @@ Cada grupo deve escolher um dos slots livres, preenchendo a sua turma e a identi
 * 2 Jun - 17:00 - 
 * 2 Jun - 17:30 - 
 * 2 Jun - 18:00 - 41d g11 - [Slack](https://isel-leic-lae.slack.com/archives/C0AJK2TKA7L)
-* 2 Jun - 18:30 - 
+* 2 Jun - 18:30 - 41d g15 - [Slack](https://isel-leic-lae.slack.com/archives/C0AKWCCAKPX)
 * 2 Jun - 19:00 - 42d g07 - [Slack](https://isel-leic-lae.slack.com/archives/C0AKW177EF2)
 
 ***
